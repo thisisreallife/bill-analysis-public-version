@@ -1,0 +1,33 @@
+# Bill-analysis-public 项目依赖
+# 适用于 stage1_manual / stage2_builder / stage3_architect
+# Python 3.12
+
+# 数据处理 (stage2_builder, stage1_manual)
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Excel 支持 (stage2_builder data_loader)
+openpyxl>=3.1.0
+
+# 配置 (stage2_builder utils)
+pyyaml>=6.0
+
+# 可视化 (stage2_builder visualizer)
+plotly>=5.14.0
+
+# 可视化 (stage1_manual Code.ipynb)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+dash>=2.14.0
+
+# ZIP 解密与解压 (stage3_architect zip_extractor)
+pyzipper>=0.3.6
+
+# GUI（二选一即可，优先 PyQt6）
+PyQt6>=6.4.0
+CustomTkinter
+
+# 打包为 exe (Windows) / app (macOS)
+pyinstaller>=6.0.0
+Nuitka
+

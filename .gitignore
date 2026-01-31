@@ -1,0 +1,49 @@
+# ========== 数据与历史代码（不上传） ==========
+data/*
+old-code/
+Bill Analysis/
+
+# 密码缓存（含已破解的 ZIP 密码，切勿上传）
+stage3_architect/cache/
+zip_passwords.json
+
+# ========== 构建与产物 ==========
+# Stage3：exe 与 PyInstaller 构建目录（exe 约 242MB，超过 GitHub 单文件 100MB 限制）
+stage3_architect/build/
+stage3_architect/dist/
+
+# Stage2：运行生成的 HTML 报告
+stage2_builder/output/
+stage1_manual/
+
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# ========== Jupyter ==========
+.ipynb_checkpoints/
+
+# ========== 系统与 IDE ==========
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.log
+
+# ========== 其他 ==========
+

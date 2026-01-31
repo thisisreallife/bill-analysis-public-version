@@ -1,0 +1,109 @@
+# 账单分析系统配置文件
+
+# 数据路径配置
+data:
+  # 数据根目录（相对于项目根目录）
+  base_path: "data"
+  # 原始数据目录
+  original_data_path: "data/original data"
+  # 输出目录
+  output_path: "output"
+  
+  # 文件读取配置
+  alipay:
+    skip_rows: 24
+    encoding: "GBK"
+    sep: ",|\\t,"
+    engine: "python"
+    # 特殊文件处理（文件名匹配规则）
+    special_files: {}
+  
+  wechat:
+    skip_rows: 16
+    encoding: "utf-8"  # 默认编码
+    sep: ","
+    engine: "python"
+    # 特殊文件处理
+    special_files:
+      "微信支付账单(20230101-20230331).csv":
+        sep: "\\t"
+        encoding: "utf-8"
+      "微信支付账单(20250101-20250331).csv":
+        skip_rows: 16
+        encoding: "utf-8"
+      "微信支付账单(20250401-20250630).csv":
+        skip_rows: 16
+        encoding: "utf-8"
+
+# 数据字段映射
+field_mapping:
+  wechat:
+    交易时间: "Time"
+    交易类型: "Category"
+    交易对方: "Counterparty"
+    商品: "Detail"
+    收/支: "Type"
+    金额(元): "Amount"
+    支付方式: "Pay_Channel"
+    当前状态: "Status"
+    交易单号: "Trans_id"
+    商户单号: "Poi_id"
+    备注: "Remark"
+  
+  alipay:
+    交易时间: "Time"
+    交易分类: "Category"
+    交易对方: "Counterparty"
+    商品说明: "Detail"
+    收/支: "Type"
+    金额: "Amount"
+    收/付款方式: "Pay_Channel"
+    交易状态: "Status"
+    交易订单号: "Trans_id"
+    商家订单号: "Poi_id"
+    备注: "Remark"
+
+# 有效交易状态
+valid_status:
+  - "支付成功"
+  - "已转账"
+  - "对方已收钱"
+  - "已收钱"
+  - "已到账"
+  - "充值成功"
+  - "已存入零钱"
+  - "交易成功"
+
+# 手动添加的数据（如转账记录）- 示例数据，请按需修改
+manual_data:
+  - ["2024-05-25 11:46:26", "转账", "示例对方", "示例备注", "支出", 1000, "示例银行", "已转账", null, null, null, "alipay"]
+  - ["2024-09-03 11:46:26", "转账", "示例对方", "示例备注", "支出", 1000, "示例银行", "已转账", null, null, null, "alipay"]
+  - ["2024-12-09 11:46:26", "转账", "示例对方", "示例备注", "支出", 1000, "示例银行", "已转账", null, null, null, "alipay"]
+
+# 分析配置
+analysis:
+  # 时间序列分析
+  time_series:
+    frequency: "Q"  # 季度
+    # 可选: "D" (日), "W" (周), "M" (月), "Q" (季度), "Y" (年)
+  
+  # 变点检测
+  change_point:
+    enabled: false
+    method: "PELT"  # 可选: "PELT", "BinSeg", "Window"
+    min_segment_length: 2
+
+# 可视化配置
+visualization:
+  theme: "plotly_white"
+  figure_width: 1200
+  figure_height: 600
+  output_format: "html"  # 可选: "html", "png", "pdf"
+
+# 报告配置
+report:
+  output_dir: "output"
+  template: "default"
+  include_charts: true
+  include_statistics: true
+
